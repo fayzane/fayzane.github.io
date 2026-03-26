@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Anglais 20/20 — Fayzane Mamodaly</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --ink: #1A1713;
+    --ink-light: #3D3A35;
+    --ink-muted: #7A7570;
+    --accent: #C8410A;
+    --accent-light: #F5E8E1;
+    --accent-mid: #E8A882;
+    --success: #1A5C3A;
+    --success-light: #E6F2EC;
+    --warning: #7A5C00;
+    --warning-light: #FFF8E1;
+    --danger: #8B1A1A;
+    --danger-light: #FDECEA;
+    --border: rgba(26,23,19,0.12);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3.5rem 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(247,244,239,0.08);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(247,244,239,0.06);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+  .school-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    background: rgba(200,65,10,0.15);
+    padding: 5px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(200,65,10,0.25);
+  }
+  .doc-meta {
+    font-size: 11px;
+    color: rgba(247,244,239,0.4);
+    text-align: right;
+    font-family: var(--mono);
+  }
+  .header h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .header h1 span { color: var(--accent-mid); }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(247,244,239,0.5);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+  .author-line {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(247,244,239,0.1);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, #E8A882 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .author-info { flex: 1; }
+  .author-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--cream);
+  }
+  .author-detail {
+    font-size: 12px;
+    color: rgba(247,244,239,0.45);
+    font-family: var(--mono);
+  }
+  .score-badges {
+    display: flex;
+    gap: 8px;
+  }
+  .score-badge {
+    background: rgba(247,244,239,0.07);
+    border: 1px solid rgba(247,244,239,0.12);
+    border-radius: 6px;
+    padding: 6px 12px;
+    text-align: center;
+  }
+  .score-badge .num {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cream);
+    display: block;
+    line-height: 1;
+  }
+  .score-badge .lbl {
+    font-size: 10px;
+    color: rgba(247,244,239,0.4);
+    letter-spacing: 0.05em;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,244,239,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav a {
+    display: block;
+    padding: 1rem 1.25rem;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .nav a:hover { color: var(--accent); border-bottom-color: var(--accent-mid); }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 4rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(26,23,19,0.06);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-title-wrap {}
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li { font-size: 14px; line-height: 1.7; }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { margin-bottom: 4px; }
+
+  /* ── ALERT CARDS ── */
+  .alert {
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .alert-danger { background: var(--danger-light); border-color: var(--danger); color: #5A1010; }
+  .alert-success { background: var(--success-light); border-color: var(--success); color: #0F3D27; }
+  .alert-warning { background: var(--warning-light); border-color: #C8970A; color: var(--warning); }
+  .alert-info { background: var(--accent-light); border-color: var(--accent); color: #7A2500; }
+  .alert strong { font-weight: 600; }
+  .alert .source {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    background: rgba(0,0,0,0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+    font-weight: 500;
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+  .data-table thead { background: var(--ink); color: var(--cream); }
+  .data-table th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover { background: rgba(26,23,19,0.02); }
+  .wrong { color: var(--danger); font-family: var(--mono); font-size: 12.5px; }
+  .right { color: var(--success); font-family: var(--mono); font-size: 12.5px; font-weight: 500; }
+  .src-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* ── TIMELINE / STRUCTURE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -2rem;
+    top: 4px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+    font-family: var(--mono);
+  }
+  .tl-head {
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+  .tl-body { font-size: 13.5px; color: var(--ink-light); line-height: 1.65; }
+
+  /* ── TIME BAR ── */
+  .time-visual {
+    display: flex;
+    height: 52px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+  .time-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 1px;
+  }
+  .time-seg .t-min { font-size: 15px; font-weight: 700; line-height: 1; }
+
+  /* ── SCORE BREAKDOWN ── */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .score-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem;
+    text-align: center;
+  }
+  .score-card .pts {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .score-card .pts-label { font-size: 10px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  .score-card .pts-sub { font-size: 12px; color: var(--ink-light); margin-top: 6px; font-weight: 500; }
+
+  /* ── TEMPLATE BOX ── */
+  .template {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .template-head {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.7rem 1.2rem;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .template-head span { font-family: var(--mono); font-size: 10px; color: rgba(247,244,239,0.4); }
+  .template-body {
+    padding: 1.2rem 1.4rem;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink-light);
+  }
+  .template-body .slot { color: var(--accent); font-style: italic; }
+  .template-body .fixed { color: var(--ink); font-weight: 600; }
+  .template-body .comment { color: var(--ink-muted); font-size: 12px; font-style: normal; }
+  .template-body p { margin-bottom: 0.6rem; }
+  .template-body p:last-child { margin-bottom: 0; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '□';
+    font-size: 16px;
+    flex-shrink: 0;
+    color: var(--accent);
+    margin-top: 1px;
+  }
+
+  /* ── GRID ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:600px) { .two-col { grid-template-columns: 1fr; } .score-grid { grid-template-columns: 1fr; } }
+
+  /* ── HIGHLIGHT BLOCK ── */
+  .highlight {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .highlight h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--accent-mid);
+  }
+  .highlight ul { list-style: none; }
+  .highlight ul li {
+    font-size: 13.5px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(247,244,239,0.08);
+    display: flex;
+    gap: 8px;
+    line-height: 1.6;
+    color: rgba(247,244,239,0.85);
+  }
+  .highlight ul li::before { content: '→'; color: var(--accent-mid); flex-shrink: 0; }
+  .highlight ul li:last-child { border-bottom: none; }
+
+  /* ── CONNECTORS BOX ── */
+  .connector-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 0.5rem;
+  }
+  .connector-cat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+  }
+  .connector-cat h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px; }
+  .connector-cat p { font-size: 13px; color: var(--ink-light); line-height: 1.65; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: rgba(247,244,239,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav { display: none; }
+    .section { page-break-inside: avoid; }
+    body { font-size: 13px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .main > .section {
+    animation: fadeUp .45s ease both;
+  }
+  .main > .section:nth-child(1) { animation-delay: .05s; }
+  .main > .section:nth-child(2) { animation-delay: .10s; }
+  .main > .section:nth-child(3) { animation-delay: .15s; }
+  .main > .section:nth-child(4) { animation-delay: .20s; }
+  .main > .section:nth-child(5) { animation-delay: .25s; }
+  .main > .section:nth-child(6) { animation-delay: .30s; }
+  .main > .section:nth-child(7) { animation-delay: .35s; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header class="header">
+  <div class="header-top">
+    <div class="school-badge">Lycée Leconte de Lisle · Réunion</div>
+    <div class="doc-meta">
+      Concours Mines-Ponts<br>
+      Session 2025 · Anglais
+    </div>
+  </div>
+
+  <h1>Guide <span>infaillible</span><br>pour le 20/20</h1>
+  <p class="header-sub">Épreuve de langue vivante anglaise · 1h30 · 20 points · Synthèse des rapports de jury 2021–2025</p>
+
+  <div class="author-line">
+    <div class="author-avatar">FM</div>
+    <div class="author-info">
+      <div class="author-name">Fayzane Mamodaly</div>
+      <div class="author-detail">Classe PC · Lycée Leconte de Lisle</div>
+    </div>
+    <div class="score-badges">
+      <div class="score-badge">
+        <span class="num">8</span>
+        <span class="lbl">Thème</span>
+      </div>
+      <div class="score-badge">
+        <span class="num">4</span>
+        <span class="lbl">Q1</span>
+      </div>
+      <div class="score-badge">
+        <span class="num">8</span>
+        <span class="lbl">Q2</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav class="nav">
+  <a href="#comment">Comment ça se passe</a>
+  <a href="#methode">La méthode</a>
+  <a href="#theme">Le thème (8 pts)</a>
+  <a href="#q1">Q1 Compréhension (4 pts)</a>
+  <a href="#q2">Q2 Essay (8 pts)</a>
+  <a href="#erreurs">Erreurs fatales</a>
+  <a href="#checklist">Checklist finale</a>
+</nav>
+
+<main class="main">
+
+<!-- ════════════════════════════════════════════ -->
+<!--  1. COMMENT ÇA SE PASSE                     -->
+<!-- ════════════════════════════════════════════ -->
+<section class="section" id="comment">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Déroulement</div>
+      <div class="section-title">Comment se passe le DS ?</div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <h3>Ce que tu recevras le jour J</h3>
+    <ul>
+      <li>Un texte journalistique anglophone (The Economist, BBC, The Guardian…) sur un sujet d'actualité de l'année</li>
+      <li>Une question de compréhension (Q1 — 4 pts) sur un aspect précis du texte</li>
+      <li>Un sujet d'essay personnel (Q2 — 8 pts) inspiré du texte mais ouvert</li>
+      <li>Un texte littéraire ou journalistique français à traduire en anglais (Thème — 8 pts)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏱ Durée : 1h30 — gestion du temps</div>
+    <div class="time-visual">
+      <div class="time-seg" style="flex:4;background:#FDECEA;color:#8B1A1A;">
+        <span class="t-min">~40</span>
+        <span>min · Thème</span>
+      </div>
+      <div class="time-seg" style="flex:2;background:#FFF8E1;color:#7A5C00;">
+        <span class="t-min">~15</span>
+        <span>min · Q1</span>
+      </div>
+      <div class="time-seg" style="flex:3;background:#E6F2EC;color:#1A5C3A;">
+        <span class="t-min">~30</span>
+        <span>min · Q2</span>
+      </div>
+      <div class="time-seg" style="flex:1;background:#F0EDE8;color:#7A7570;">
+        <span class="t-min">~5</span>
+        <span>min · Relu</span>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">L'ordre des exercices est libre. Le jury recommande de faire le Thème et la Q2 en premier (ils valent 16/20 à eux deux). <strong>Ne jamais laisser un exercice vide</strong> — une réponse imparfaite vaut toujours mieux que le blanc.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="alert alert-info">
+      <strong>Commun à toutes les filières</strong><br>
+      PC, MP, PSI, PT… même sujet pour tout le monde. Concours Mines-Télécom également.
+    </div>
+    <div class="alert alert-warning">
+      <strong>Aucun document autorisé</strong><br>
+      Ni dictionnaire, ni calculatrice, ni traducteur. Tout repose sur ta préparation.
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">1</div>
+      <div class="tl-head">Lecture du texte + Q1 + Q2 ensemble (~5 min)</div>
+      <div class="tl-body">Lire d'abord les deux questions AVANT de lire le texte en profondeur. Ça guide ta lecture et tu repères les arguments directement. <em style="color:var(--accent)">Rapport 2021, 2024, 2025 : "Lisez d'abord la question avant le texte."</em></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2</div>
+      <div class="tl-head">Thème : traduire au propre (~40 min)</div>
+      <div class="tl-body">Brouillon uniquement pour les phrases longues/complexes. La copie finale ne doit pas ressembler à un brouillon. Encre foncée non effaçable obligatoire.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">3</div>
+      <div class="tl-head">Q2 Essay : plan détaillé (~5 min) + rédaction (~25 min)</div>
+      <div class="tl-body">Faire le plan d'abord pour éviter flèches et ratures qui montrent les "strates de réflexion". Seul le produit fini doit apparaître. <em style="color:var(--accent)">Rapport 2025 : "seul le produit fini doit apparaître sur la copie."</em></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">4</div>
+      <div class="tl-head">Q1 Compréhension (~15 min)</div>
+      <div class="tl-body">La faire après Q2 pour ne pas "pré-utiliser" les exemples du texte dans l'essay. Répondre directement, sans intro.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">5</div>
+      <div class="tl-head">Relecture express (~5 min)</div>
+      <div class="tl-body">Vérifier : accords sujet-verbe, -s à la 3e personne, verbes irréguliers, ponctuation des dialogues, comptage des mots.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  2. LA MÉTHODE INFAILLIBLE                  -->
+<!-- ════════════════════════════════════════════ -->
+<section class="section" id="methode">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Stratégie</div>
+      <div class="section-title">La méthode infaillible</div>
+    </div>
+  </div>
+
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="pts">8</div>
+      <div class="pts-label">Thème</div>
+      <div class="pts-sub">Grammaire impeccable<br>= note assurée</div>
+    </div>
+    <div class="score-card">
+      <div class="pts">4</div>
+      <div class="pts-label">Q1</div>
+      <div class="pts-sub">Reformuler 4-5 args<br>sans intro ni avis</div>
+    </div>
+    <div class="score-card">
+      <div class="pts">8</div>
+      <div class="pts-label">Q2 Essay</div>
+      <div class="pts-sub">Exemples anglophones<br>+ structure 2 parties</div>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <strong>Principe n°1 (répété dans TOUS les rapports 2021→2025) :</strong><br>
+    La grammaire prime sur le lexique. Une faute de grammaire coûte bien plus qu'un mot inconnu. Un thème sans faute de grammaire = excellente note quasi garantie. <span class="source">Rapports 2021, 2022, 2023, 2024, 2025</span>
+  </div>
+
+  <div class="alert alert-success">
+    <strong>Principe n°2 — Lisibilité absolue :</strong><br>
+    "Le jury n'est pas Champollion." Écriture lisible, encre foncée non effaçable, zéro rature visible, zéro astérisque. Une copie illisible = pénalité automatique même si les idées sont bonnes. <span class="source">Rapports 2021, 2022, 2023, 2024, 2025</span>
+  </div>
+
+  <div class="alert alert-success">
+    <strong>Principe n°3 — Compter les mots honnêtement :</strong><br>
+    Q1 = 80 mots ±10% (72–88 mots). Q2 = 180 mots ±10% (162–198 mots). "Les correcteurs sont habitués au format, un essay de 120 mots ne peut pas faire illusion." <span class="source">Rapport 2025</span>
+  </div>
+
+  <div class="alert alert-success">
+    <strong>Principe n°4 — Exemples anglophones uniquement dans l'essay :</strong><br>
+    "Trop de copies sont restées dans un ancrage francophone." Le sujet porte toujours sur la sphère anglophone. Citer des exemples britanniques, américains, australiens. <span class="source">Rapport 2025</span>
+  </div>
+
+  <div class="alert alert-success">
+    <strong>Principe n°5 — Ne jamais laisser de blanc :</strong><br>
+    "Les copies lacunaires pénalisent évidemment fortement." Une réponse imparfaite vaut toujours des points. Un segment non traduit en thème = pénalité forfaitaire automatique. <span class="source">Rapports 2021, 2024, 2025</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  3. LE THÈME                                -->
+<!-- ════════════════════════════════════════════ -->
+<section class="section" id="theme">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Exercice 1 · 8 points</div>
+      <div class="section-title">Le thème</div>
+    </div>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);margin-bottom:1.25rem;">Traduction d'un extrait littéraire ou journalistique du français vers l'anglais. C'est l'exercice le plus discriminant. Une copie sans faute de grammaire obtient une <strong>très bonne note</strong>.</p>
+
+  <div class="alert alert-info">
+    <strong>Texte 2025 :</strong> Extrait de <em>Barbe bleue</em> d'Amélie Nothomb — une femme dans un hôtel particulier parisien, au passé. Difficultés : passé simple → prétérit, plus-que-parfait, modaux, first time + past perfect, conditionnel. <span class="source">Rapport 2025</span>
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.5rem 0 0.75rem;">Les 4 points de grammaire les plus importants</h3>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">A</div>
+      <div class="tl-head">Les temps verbaux — critère n°1 chaque année</div>
+      <div class="tl-body">
+        <strong>Passé simple → Prétérit</strong> (récit au passé)<br>
+        <strong>Plus-que-parfait → Past Perfect</strong> (actions antérieures)<br>
+        <strong>"C'était la première fois que" → Past Perfect obligatoire</strong> : <em>It was the first time she had entered…</em><br>
+        <strong>Imparfait de description → Past Continuous</strong><br>
+        <strong>Conditionnel présent → would + V</strong> / Futur → will + V<br>
+        <em style="color:var(--accent);font-size:12px;">"Des copies ont aplati la temporalité en mettant tous les verbes au présent." — Rapport 2025</em>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">B</div>
+      <div class="tl-head">Verbes irréguliers — tolérance zéro du jury</div>
+      <div class="tl-body">
+        Apprendre les 3 formes (infinitif / prétérit / participe passé) par cœur.
+        <em style="color:var(--accent);font-size:12px;">"Tout massacre à ce niveau entraîne systématiquement une pénalité maximale." — Rapport 2025</em>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">C</div>
+      <div class="tl-head">Ponctuation des dialogues</div>
+      <div class="tl-body">
+        Guillemets anglais " " ou ' ', <strong>jamais le tiret à la française</strong>. Ne pas ajouter de verbes d'énonciation (said, added) absents du texte source.
+        <em style="color:var(--accent);font-size:12px;">Rappelé chaque année depuis 2021.</em>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">D</div>
+      <div class="tl-head">Les modaux — à utiliser avec précision</div>
+      <div class="tl-body">
+        <strong>COULD</strong> (possibilité au passé) · <strong>MUST HAVE + Vpp</strong> (probabilité passée) · <strong>WOULD</strong> (conditionnel)<br>
+        <strong>Should ≠ Must</strong> — "il devait y avoir" (probabilité) = <em>There must have been</em>, pas <em>should have been</em>.<br>
+        <em style="color:var(--accent);font-size:12px;">"Les groupes verbaux comprenant des modaux obéissent à des règles précises." — Rapport 2025</em>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.5rem 0 0.75rem;">Verbes irréguliers massacrés en copie (liste jury)</h3>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Infinitif</th><th>Prétérit ✓</th><th>Participe passé ✓</th><th>Erreurs vues</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>think</td><td class="right">thought</td><td class="right">thought</td><td class="wrong">*thinked, *thunk, *thank, *though</td><td><span class="src-tag">2025, 2023</span></td></tr>
+      <tr><td>take</td><td class="right">took</td><td class="right">taken</td><td class="wrong">*taked, *tooked, *taked</td><td><span class="src-tag">2025, 2021</span></td></tr>
+      <tr><td>give</td><td class="right">gave</td><td class="right">given</td><td class="wrong">*gaven, *gived, *rised</td><td><span class="src-tag">2025, 2022</span></td></tr>
+      <tr><td>come</td><td class="right">came</td><td class="right">come</td><td class="wrong">*comed, *had came</td><td><span class="src-tag">2022, 2023</span></td></tr>
+      <tr><td>put</td><td class="right">put</td><td class="right">put</td><td class="wrong">*putted</td><td><span class="src-tag">2021, 2025</span></td></tr>
+      <tr><td>run</td><td class="right">ran</td><td class="right">run</td><td class="wrong">*runned</td><td><span class="src-tag">2021</span></td></tr>
+      <tr><td>leave</td><td class="right">left</td><td class="right">left</td><td class="wrong">*leaved</td><td><span class="src-tag">2021</span></td></tr>
+      <tr><td>find</td><td class="right">found</td><td class="right">found</td><td class="wrong">*fund, *finded</td><td><span class="src-tag">2025, 2021</span></td></tr>
+      <tr><td>go</td><td class="right">went</td><td class="right">gone</td><td class="wrong">*goed, gone utilisé comme prétérit</td><td><span class="src-tag">2024</span></td></tr>
+      <tr><td>feel</td><td class="right">felt</td><td class="right">felt</td><td class="wrong">*feeled</td><td><span class="src-tag">2022</span></td></tr>
+      <tr><td>sit</td><td class="right">sat</td><td class="right">sat</td><td class="wrong">*sitted</td><td><span class="src-tag">2022</span></td></tr>
+      <tr><td>meet</td><td class="right">met</td><td class="right">met</td><td class="wrong">*metted</td><td><span class="src-tag">2022</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.5rem 0 0.75rem;">Calques et faux amis à éviter</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>Français</th><th>Anglais correct</th><th>Erreur fréquente</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>se douter que</td><td class="right">to suspect that</td><td class="wrong">*to doubt that (sens inverse !)</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td>ne pas en revenir de</td><td class="right">she couldn't believe</td><td class="wrong">*she couldn't come back</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td>faste</td><td class="right">splendour / grandeur / opulence</td><td class="wrong">*fast</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td>formation</td><td class="right">training / training course</td><td class="wrong">*formation</td><td><span class="src-tag">2022</span></td></tr>
+      <tr><td>concurrence</td><td class="right">competition</td><td class="wrong">*concurrence</td><td><span class="src-tag">2022</span></td></tr>
+      <tr><td>hôtel de maître</td><td class="right">town mansion / townhouse</td><td class="wrong">calque impossible</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td>loyer</td><td class="right">rent</td><td class="wrong">*loyer</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td>colocation</td><td class="right">flat-share / house-share</td><td class="wrong">*colocation (n'existe pas)</td><td><span class="src-tag">2025</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  4. Q1 COMPRÉHENSION                        -->
+<!-- ════════════════════════════════════════════ -->
+<section class="section" id="q1">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Exercice 2 · 4 points · 80 mots ±10%</div>
+      <div class="section-title">Q1 — Question de compréhension</div>
+    </div>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);margin-bottom:1.25rem;">Répondre à une question précise sur le texte, en reformulant les arguments de l'auteur dans ses propres mots. Ni opinion personnelle, ni copier-coller.</p>
+
+  <div class="template">
+    <div class="template-head">Structure idéale — Q1 (80 mots) <span>à reproduire fidèlement</span></div>
+    <div class="template-body">
+      <p><span class="comment">❌ PAS d'introduction. Commencer DIRECTEMENT par la réponse.</span></p>
+      <p><span class="slot">[Argument principal reformulé avec tes propres mots]</span>. <span class="fixed">Moreover,</span> <span class="slot">[2e argument]</span>. <span class="fixed">In addition,</span> <span class="slot">[3e argument]</span>. <span class="fixed">Furthermore,</span> <span class="slot">[4e argument]</span>. <span class="slot">[5e argument si place]</span>.</p>
+      <p><span class="comment">❌ PAS de conclusion. PAS d'opinion. PAS de remplissage.</span></p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.25rem 0 0.75rem;">Interdictions absolues — toutes sanctionnées</h3>
+
+  <div class="alert alert-danger">
+    <strong>❌ "According to the article/the journalist/the author…"</strong> — Inutile, gaspille des mots précieux. Commencer directement par l'argument. <span class="source">Rapports 2021, 2023, 2024, 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ "There are several reasons why… / There are many arguments…"</strong> — Remplissage pur. "Ce type de phrase est un gaspillage de mots qui ne sont qui plus est qu'un copié-collé de la question." <span class="source">Rapport 2022, 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ Copier-coller des phrases du texte</strong> — Reformulation obligatoire. "run deficits" → "lose money / face financial trouble". Les copier-collés sont sanctionnés. <span class="source">Rapports 2022, 2023, 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ Donner son opinion personnelle</strong> — La Q1 est purement restitutive. Aucun "I think", "In my opinion". <span class="source">Rapports 2021, 2024, 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ Ne donner que 2 arguments</strong> — "Il y a souvent plus de 3 arguments attendus, parfois 5 ou 6. Ne sélectionner que 2 points ne pouvait être satisfaisant." <span class="source">Rapport 2022</span>
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.25rem 0 0.75rem;">Ce que le jury récompense</h3>
+  <div class="two-col">
+    <div class="alert alert-success"><strong>4 à 5 arguments identifiés</strong>, hiérarchisés et bien reformulés avec des synonymes et tournures différentes du texte.</div>
+    <div class="alert alert-success"><strong>Connecteurs logiques</strong> utilisés pour relier les idées (pas de liste à tirets, pas de sauts de ligne).</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  5. Q2 ESSAY                                -->
+<!-- ════════════════════════════════════════════ -->
+<section class="section" id="q2">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Exercice 3 · 8 points · 180 mots ±10%</div>
+      <div class="section-title">Q2 — Essay personnel</div>
+    </div>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);margin-bottom:1.25rem;">Le texte est un prétexte. On attend une réflexion personnelle organisée, argumentée, avec des exemples concrets du monde anglophone. L'essay est noté autant sur la langue que sur le fond.</p>
+
+  <div class="template">
+    <div class="template-head">Structure obligatoire en 180 mots <span>2 parties — jamais 3</span></div>
+    <div class="template-body">
+      <p><strong style="color:var(--ink);">Introduction (~25 mots)</strong></p>
+      <p><span class="slot">[Accroche / contextualisation en 1 phrase]</span>. <span class="slot">[Problématisation reformulée — JAMAIS recopier la question]</span>.</p>
+      <p style="margin-top:0.7rem;"><strong style="color:var(--ink);">Partie 1 — Argument principal (~65 mots)</strong></p>
+      <p><span class="slot">[Thèse principale]</span>. <span class="fixed">Indeed,</span> <span class="slot">[exemple concret anglophone nommé précisément]</span>. <span class="fixed">This demonstrates that</span> <span class="slot">[lien avec la thèse]</span>.</p>
+      <p style="margin-top:0.7rem;"><strong style="color:var(--ink);">Partie 2 — Nuance / contre-argument (~65 mots)</strong></p>
+      <p><span class="fixed">However,</span> <span class="slot">[argument opposé ou nuance]</span>. <span class="fixed">For instance,</span> <span class="slot">[2e exemple concret anglophone]</span>. <span class="slot">[Lien logique vers conclusion]</span>.</p>
+      <p style="margin-top:0.7rem;"><strong style="color:var(--ink);">Conclusion (~25 mots)</strong></p>
+      <p><span class="slot">[Réponse claire et nette à la question posée]</span>. <span class="slot">[Ouverture brève]</span>.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.25rem 0 0.75rem;">Règles d'or pour les 8 points</h3>
+
+  <div class="alert alert-danger">
+    <strong>❌ Réutiliser les exemples du texte dans l'essay</strong> — C'est une faute méthodologique grave. Apporter des éléments NOUVEAUX. "La simple reprise de l'argumentaire du texte est fortement déconseillée." <span class="source">Rapports 2021, 2022, 2023, 2024, 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ Recopier la question en introduction</strong> — La reformuler, la problématiser. "To what extent is school a source of inequality?" sur un sujet sur le financement = hors-sujet partiel. <span class="source">Rapport 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ Exemples francophones</strong> — "Trop de copies mentionnant le système français exclusivement." Le sujet porte sur la sphère anglophone. <span class="source">Rapport 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ Plan en 3 parties</strong> — "En 180 mots, il est difficile d'envisager 3 parties." Deux parties équilibrées, c'est parfait. <span class="source">Rapports 2022, 2023, 2025</span>
+  </div>
+  <div class="alert alert-danger">
+    <strong>❌ Annoncer un plan de 30 mots</strong> — Sur 180 mots, annoncer un plan détaillé est "peu pertinent" et gâche l'espace. <span class="source">Rapport 2022</span>
+  </div>
+  <div class="alert alert-success">
+    <strong>✓ Exemples anglophones précis à citer selon le thème</strong><br>
+    Financement études : GI Bill, Biden Student Loan Forgiveness, Harvard fee waiver, Mark Zuckerberg/Harvard, Scottish free tuition, Trump budget cuts — <span class="source">Rapport 2025</span>
+  </div>
+  <div class="alert alert-success">
+    <strong>✓ Utiliser "I" ou le passif — jamais "we" seul</strong><br>
+    "L'utilisation de we reste peu souhaitable car trop inclusif. Préférer I, le passif ou des tournures impersonnelles." <span class="source">Rapport 2025</span>
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.5rem 0 0.75rem;">Connecteurs à maîtriser</h3>
+  <div class="connector-grid">
+    <div class="connector-cat">
+      <h4>Opposition</h4>
+      <p>However · Nevertheless · Yet · Although · Despite · While · Even though · Whereas</p>
+    </div>
+    <div class="connector-cat">
+      <h4>Addition</h4>
+      <p>Furthermore · Moreover · In addition · Not only… but also · What is more · Besides</p>
+    </div>
+    <div class="connector-cat">
+      <h4>Illustration</h4>
+      <p>For instance · For example · A case in point is · This is exemplified by · Indeed</p>
+    </div>
+    <div class="connector-cat">
+      <h4>Conclusion</h4>
+      <p>Therefore · Hence · Thus · All things considered · Ultimately · In conclusion · To sum up</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <div class="card-title">💡 Sujet 2025 — "Who should finance higher education and why?"</div>
+    <div class="card-title" style="font-size:13px;font-weight:400;color:var(--ink-light);margin-top:4px;">Exemple d'essay modèle (~180 mots)</div>
+    <div style="font-size:13.5px;line-height:1.8;color:var(--ink-light);margin-top:0.5rem;border-top:1px solid var(--border);padding-top:1rem;">
+      Higher education has long been at the heart of social mobility debates. As governments worldwide face budgetary constraints, the question of who should bear its cost grows increasingly pressing.<br><br>
+      A shared funding model seems most equitable. Graduates undeniably benefit from higher salaries — UK data itself suggests a 35% earning premium. A student loan system, such as the income-contingent model introduced in England, ensures those who benefit most contribute proportionally while protecting lower earners. The American GI Bill similarly demonstrated that state investment can yield significant economic returns.<br><br>
+      However, full privatisation risks excluding talented students from disadvantaged backgrounds. Harvard's decision to waive fees for students earning under $85,000 and Scotland's free tuition model demonstrate that sustained public investment remains crucial to genuine meritocracy.<br><br>
+      Ultimately, both states and individuals must share responsibility, ensuring neither access nor quality is sacrificed. <em style="color:var(--ink-muted);font-size:12px;">[183 mots]</em>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  6. ERREURS FATALES                         -->
+<!-- ════════════════════════════════════════════ -->
+<section class="section" id="erreurs">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-wrap">
+      <div class="section-label">À éviter absolument</div>
+      <div class="section-title">Erreurs fatales — rapports de jury</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin-bottom:0.75rem;">Grammaire de base — erreurs inacceptables à ce niveau</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>Erreur</th><th>Correct</th><th>Remarque du jury</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="wrong">*she doesn't was</td><td class="right">she wasn't</td><td>Grammaire de base de BE</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="wrong">*it must were</td><td class="right">it must have been</td><td>Modal + have + Vpp</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="wrong">*does it should be</td><td class="right">should it be</td><td>Inversion interrogative</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="wrong">*they have went</td><td class="right">they have gone</td><td>Participe passé de go</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="wrong">*it may will be</td><td class="right">it may be</td><td>Deux modaux = impossible</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="wrong">Adjectif + S (goods, bigs)</td><td class="right">good, big</td><td>Adjectifs invariables en anglais</td><td><span class="src-tag">Tous rapports</span></td></tr>
+      <tr><td class="wrong">Oubli du -s (she think)</td><td class="right">she thinks</td><td>3e personne singulier présent</td><td><span class="src-tag">2023, 2024, 2025</span></td></tr>
+      <tr><td class="wrong">*I just told him (présent)</td><td class="right">I have just told him</td><td>Present perfect pour "venir de"</td><td><span class="src-tag">2023</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.5rem 0 0.75rem;">Orthographe — mots banals mal écrits (liste jury 2025)</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>Correct</th><th>Erreur fréquente</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="right">believe</td><td class="wrong">*beleive, *belive</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="right">government</td><td class="wrong">*governement</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="right">engineer</td><td class="wrong">*ingeneer</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="right">beautiful</td><td class="wrong">*beautifull</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="right">which</td><td class="wrong">*wich, *witch</td><td><span class="src-tag">2023</span></td></tr>
+      <tr><td class="right">forty</td><td class="wrong">*fourty</td><td><span class="src-tag">2025</span></td></tr>
+      <tr><td class="right">disappeared</td><td class="wrong">*disapeared, *hapend</td><td><span class="src-tag">2021</span></td></tr>
+      <tr><td class="right">student</td><td class="wrong">*studient</td><td><span class="src-tag">2025</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.5rem 0 0.75rem;">Homophones et confusions fréquentes</h3>
+  <div class="alert alert-warning">
+    <strong>Confusions régulièrement sanctionnées :</strong><br>
+    <span style="font-family:var(--mono);font-size:13px;">
+      their / there / they're &nbsp;·&nbsp; to / too / two &nbsp;·&nbsp; want / wait &nbsp;·&nbsp; true / truth &nbsp;·&nbsp;
+      quite / quiet &nbsp;·&nbsp; leave / live &nbsp;·&nbsp; price / prize &nbsp;·&nbsp; cost / coast &nbsp;·&nbsp;
+      loan / lawn &nbsp;·&nbsp; know / no &nbsp;·&nbsp; are / our
+    </span><br><span class="source">Rapport 2025</span>
+  </div>
+
+  <div class="alert alert-warning">
+    <strong>Distinctions lexicales importantes :</strong><br>
+    <code>economic</code> (relatif à l'économie) ≠ <code>economical</code> (= cheap) &nbsp;·&nbsp;
+    <code>amount</code> (quantités indénombrables) ≠ <code>number</code> (choses comptables) &nbsp;·&nbsp;
+    <code>public school</code> au Royaume-Uni = école privée élitiste ≠ <code>state-funded school</code> &nbsp;·&nbsp;
+    <code>firm</code> ≠ <code>society</code> (en français, "société" = company/firm, pas society) <span class="source">2022, 2025</span>
+  </div>
+
+  <div class="alert alert-danger">
+    <strong>Langage familier à proscrire :</strong><br>
+    <code>gonna</code>, <code>wanna</code>, <code>guy</code> — Inacceptable sur copie de concours. <span class="source">Rapport 2023</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  7. CHECKLIST                               -->
+<!-- ════════════════════════════════════════════ -->
+<section class="section" id="checklist">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Avant de rendre ta copie</div>
+      <div class="section-title">Checklist de relecture</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-size:14px;font-weight:600;margin-bottom:0.6rem;color:var(--ink-muted);letter-spacing:0.05em;text-transform:uppercase;">Forme générale</h3>
+      <ul class="checklist">
+        <li>Mon écriture est lisible, encre foncée non effaçable</li>
+        <li>Zéro rature visible, zéro astérisque, zéro flèche</li>
+        <li>Tous les exercices sont traités (pas de blanc)</li>
+        <li>J'ai compté les mots : Q1 (72–88) et Q2 (162–198)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:14px;font-weight:600;margin-bottom:0.6rem;color:var(--ink-muted);letter-spacing:0.05em;text-transform:uppercase;">Thème</h3>
+      <ul class="checklist">
+        <li>Cohérence des temps verbaux tout au long du texte</li>
+        <li>Verbes irréguliers vérifiés un par un</li>
+        <li>Dialogues : guillemets anglais, pas de tiret</li>
+        <li>Pas d'adjectifs accordés avec un -s</li>
+        <li>-s à la 3e personne du singulier au présent</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:14px;font-weight:600;margin-bottom:0.6rem;color:var(--ink-muted);letter-spacing:0.05em;text-transform:uppercase;">Q1</h3>
+      <ul class="checklist">
+        <li>Commence directement par un argument (pas d'intro)</li>
+        <li>Pas de "According to the journalist"</li>
+        <li>4 à 5 arguments reformulés (pas copiés)</li>
+        <li>Pas d'opinion personnelle</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:14px;font-weight:600;margin-bottom:0.6rem;color:var(--ink-muted);letter-spacing:0.05em;text-transform:uppercase;">Q2 Essay</h3>
+      <ul class="checklist">
+        <li>Introduction : accroche + problématique reformulée</li>
+        <li>2 parties distinctes séparées par un saut de ligne</li>
+        <li>Exemples du monde anglophone uniquement</li>
+        <li>Pas d'exemples du texte dans l'essay</li>
+        <li>Conclusion : réponse claire à la question</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:2rem;">
+    <h3>Le mot de la fin, Fayzane</h3>
+    <ul>
+      <li>"Bon nombre de copies ont reçu de bonnes, voire d'excellentes notes, rédigées sans fautes ou presque dans une langue riche." — <em>Rapport 2025</em></li>
+      <li>"Point n'est nécessaire d'être bilingue pour atteindre ce niveau. Seul le travail régulier et précis au cours des deux années permet d'obtenir de bons résultats." — <em>Rapport 2025</em></li>
+      <li>Lis la presse anglophone régulièrement (The Guardian, The Economist) pour construire ta culture générale anglophone.</li>
+      <li>Révise les verbes irréguliers toutes les semaines jusqu'au concours. C'est la base absolue.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Fayzane Mamodaly · Classe PC · Lycée Leconte de Lisle · Saint-Denis de la Réunion<br>
+  Synthèse personnelle basée sur les Rapports de jury CCMP 2021, 2022, 2023, 2024 et 2025 · Concours commun Mines-Ponts
+</footer>
+
+</body>
+</html>
